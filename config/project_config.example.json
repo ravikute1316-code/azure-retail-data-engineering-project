@@ -1,0 +1,8 @@
+{
+  "storage_account": "<storage-account-name>",
+  "container": "retail",
+  "bronze_path": "abfss://retail@<storage-account-name>.dfs.core.windows.net/bronze",
+  "silver_path": "abfss://retail@<storage-account-name>.dfs.core.windows.net/silver",
+  "gold_path": "abfss://retail@<storage-account-name>.dfs.core.windows.net/gold",
+  "source_path": "datasets"
+}

@@ -1,0 +1,11 @@
+# Secrets and local environment
+.env
+*.pem
+*.key
+secrets/
+.venv/
+__pycache__/
+.sparkStaging/
+logs/
+outputs/
+.DS_Store

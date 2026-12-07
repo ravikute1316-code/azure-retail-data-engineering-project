@@ -1,0 +1,27 @@
+{
+  "pipeline": "pl_retail_ingestion",
+  "parameters": {
+    "p_entity": "sales",
+    "p_load_date": "YYYY-MM-DD",
+    "p_source_file": "sales.csv"
+  },
+  "activities": [
+    {
+      "name": "Check_Source_File",
+      "type": "GetMetadata"
+    },
+    {
+      "name": "Copy_To_Bronze",
+      "type": "Copy"
+    },
+    {
+      "name": "Run_Databricks_Transformations",
+      "type": "DatabricksNotebook"
+    },
+    {
+      "name": "Validate_Curated_Data",
+      "type": "DatabricksNotebook"
+    }
+  ],
+  "note": "Design reference only; configure linked services and credentials securely in Azure Data Factory."
+}
