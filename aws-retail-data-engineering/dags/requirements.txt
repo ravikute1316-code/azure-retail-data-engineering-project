@@ -1,0 +1,4 @@
+# Install into the Airflow environment using a version compatible
+# with your Apache Airflow release. On Amazon MWAA, configure this
+# provider in the environment requirements file.
+apache-airflow-providers-amazon
