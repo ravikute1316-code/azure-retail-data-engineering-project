@@ -1,0 +1,14 @@
+{
+  "job_name": "aws-retail-pyspark-etl",
+  "glue_version": "4.0",
+  "worker_type": "G.1X",
+  "number_of_workers": 2,
+  "arguments": {
+    "--SOURCE_BUCKET": "YOUR-UNIQUE-RETAIL-BUCKET",
+    "--TARGET_BUCKET": "YOUR-UNIQUE-RETAIL-BUCKET",
+    "--SOURCE_PREFIX": "raw",
+    "--TARGET_PREFIX": "curated",
+    "--QUARANTINE_PREFIX": "quarantine"
+  },
+  "note": "Example only. Set the actual IAM role, script location, region, and job parameters in your AWS account."
+}
