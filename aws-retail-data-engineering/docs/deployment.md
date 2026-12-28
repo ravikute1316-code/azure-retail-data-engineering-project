@@ -49,9 +49,23 @@ Create Glue crawlers for the curated customers, products, sales, and gold prefix
 ## 6. Query with Athena
 Set an Athena query result location in a private S3 prefix, such as `s3://YOUR-UNIQUE-RETAIL-BUCKET/athena-results/`. Run `sql/athena_analytics.sql` after checking the catalog table schemas.
 
-## 7. Optional extensions
-- Schedule the Glue job using EventBridge.
-- Add Step Functions for multi-stage orchestration and retries.
+## 7. Orchestrate the Glue job with Apache Airflow
+
+Use Amazon Managed Workflows for Apache Airflow (MWAA), or another supported Airflow deployment.
+
+1. Create an MWAA environment and an execution role. Grant the role least-privilege permissions to start, inspect, and read status for the named Glue job, plus the S3 access required by MWAA for its DAGs, plugins, and logs.
+2. Create the Glue job using `glue/retail_etl.py` first. The DAG does not create the Glue job; it triggers the existing job.
+3. Upload `dags/aws_retail_daily_etl.py` to the MWAA DAGs S3 bucket under the configured DAG folder.
+4. Install a version of `apache-airflow-providers-amazon` compatible with your Airflow version, using `dags/requirements.txt` as a starting point. For MWAA, pin a provider version supported by the selected MWAA Airflow version.
+5. Configure the Airflow AWS connection `aws_default` to use the MWAA execution role / role-based credentials. Avoid embedding access keys in the DAG.
+6. Edit `GLUE_JOB_NAME`, `SOURCE_BUCKET`, `TARGET_BUCKET`, and `region_name` in the DAG to match your deployment.
+7. Enable `aws_retail_daily_etl` in the Airflow UI. The sample cron schedule runs daily at 02:00 UTC. The task waits for Glue completion and retries twice after failures.
+8. Monitor task runs in Airflow and Glue job logs in CloudWatch.
+
+The sample DAG is a starter orchestration example. Validate provider compatibility and IAM permissions in your target environment before use.
+
+## 8. Optional extensions
+- Add Step Functions for more complex multi-stage workflows.
 - Add Redshift tables and load curated data using COPY from S3.
 - Build QuickSight dashboards on Athena or Redshift.
 - Add SNS notifications for job failures.
