@@ -66,3 +66,8 @@ Customer / Product / Sales CSV files
 
 ## Important
 This is a self-initiated portfolio project using synthetic data, not a real client implementation. Do not claim a real client, production deployment, or measured business improvements unless you have independently completed and verified that work. The ADF JSON/design files are references, not ready-to-deploy ARM templates. Never commit passwords, access keys, SAS tokens, or connection strings.
+
+
+## AWS implementation
+
+An AWS version of this retail data engineering use case is available in [`aws-retail-data-engineering/`](aws-retail-data-engineering/README.md). It uses Amazon S3, AWS Glue with PySpark, Glue Data Catalog, Athena, and an optional Redshift serving layer.
