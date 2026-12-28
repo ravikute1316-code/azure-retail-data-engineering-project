@@ -33,7 +33,7 @@ Synthetic CSV files (customers, products, sales)
          v
  Amazon QuickSight (dashboards)
 
-Orchestration: Glue Workflows / EventBridge / Step Functions
+Orchestration: Apache Airflow (Amazon MWAA) schedules and monitors AWS Glue ETL
 Monitoring: CloudWatch | Access: IAM
 ```
 
@@ -49,6 +49,8 @@ Monitoring: CloudWatch | Access: IAM
 
 ## Repository contents
 - `glue/retail_etl.py` — Glue 4.0-compatible PySpark ETL job.
+- `dags/aws_retail_daily_etl.py` — Apache Airflow DAG that schedules and waits for the Glue job.
+- `dags/requirements.txt` — Airflow Amazon provider dependency.
 - `sql/athena_analytics.sql` — Athena reporting and validation queries.
 - `sql/redshift_warehouse.sql` — optional Redshift serving-layer DDL.
 - `config/job_parameters.example.json` — example job parameters; replace placeholders.
@@ -70,9 +72,10 @@ Monitoring: CloudWatch | Access: IAM
 3. Create a Glue ETL job using Glue 4.0 / Spark 3 and upload `glue/retail_etl.py`.
 4. Set the job parameters described in `config/job_parameters.example.json`.
 5. Run the job and inspect curated and quarantine prefixes in S3.
-6. Create Glue Catalog tables (crawler or explicit table definitions), then run `sql/athena_analytics.sql` in Athena.
+6. Deploy the Airflow DAG to Amazon MWAA (or compatible Airflow), configure the AWS connection using the environment's IAM role, update the bucket and job settings, and enable the daily schedule.
+7. Create Glue Catalog tables (crawler or explicit table definitions), then run `sql/athena_analytics.sql` in Athena.
 
-See [deployment guide](docs/deployment.md) and [operations runbook](docs/operations-runbook.md).
+See [deployment guide](docs/deployment.md), [Airflow DAG](dags/aws_retail_daily_etl.py), and [operations runbook](docs/operations-runbook.md).
 
 ## Security and cost
 Use an IAM role for Glue with least-privilege S3 and Glue permissions. Do not hard-code access keys. Enable S3 encryption and block public access. Glue, Athena, Redshift, and QuickSight can incur charges; stop or remove resources after practice and check current AWS pricing.
